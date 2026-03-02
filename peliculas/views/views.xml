@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="peliculas.list">
+      <field name="name">peliculas list</field>
+      <field name="model">peliculas.peliculas</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="peliculas.action_window">
+      <field name="name">peliculas window</field>
+      <field name="res_model">peliculas.peliculas</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="peliculas.action_server">
+      <field name="name">peliculas server</field>
+      <field name="model_id" ref="model_peliculas_peliculas"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="peliculas" id="peliculas.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="peliculas.menu_1" parent="peliculas.menu_root"/>
+    <menuitem name="Menu 2" id="peliculas.menu_2" parent="peliculas.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="peliculas.menu_1_list" parent="peliculas.menu_1"
+              action="peliculas.action_window"/>
+    <menuitem name="Server to list" id="peliculas" parent="peliculas.menu_2"
+              action="peliculas.action_server"/>
+-->
+  </data>
+</odoo>
