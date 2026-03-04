@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+  <!-- Menus de 3 niveles para budget-->
+  <record id="action_model_presupuesto" model="ir.actions.act_window">
+    <field name="name">Presupuesto</field>
+    <field name="res_model">movie.budget</field>
+    <field name="view_mode">tree,form,kanban</field>
+  </record>
+
+  <menuitem 
+    id="menu_principal"
+    name= "Movies"/>
+
+  <menuitem 
+    id="menu_horizontal"
+    name= "Mis modelos"
+    parent= "menu_principal"/>
+
+  <menuitem 
+    id="menu_vertical_budget"
+    name= "Budget"
+    parent="menu_horizontal"
+    action="action_model_presupuesto"/>
+
+
+  <!-- Menu recurso cinematografico -->
+
+  <record id="action_open_recurso_cinematografico" model="ir.actions.act_window">
+    <field name="name">Recurso cinematografico</field>
+    <field name="res_model">cinematographic.resource</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+  <menuitem
+    id="menu_vertical_cinematographic_resource"
+    name="Recurso cinematografico"
+    parent = "menu_horizontal"
+    action = "action_open_recurso_cinematografico"/>
+    
+
+
+
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="movie.list">
+      <field name="name">movie list</field>
+      <field name="model">movie.movie</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="movie.action_window">
+      <field name="name">movie window</field>
+      <field name="res_model">movie.movie</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="movie.action_server">
+      <field name="name">movie server</field>
+      <field name="model_id" ref="model_movie_movie"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="movie" id="movie.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="movie.menu_1" parent="movie.menu_root"/>
+    <menuitem name="Menu 2" id="movie.menu_2" parent="movie.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="movie.menu_1_list" parent="movie.menu_1"
+              action="movie.action_window"/>
+    <menuitem name="Server to list" id="movie" parent="movie.menu_2"
+              action="movie.action_server"/>
+-->
+  </data>
+</odoo>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="view_budget_form" model="ir.ui.view">
+        <field name="name">Vista formulario de presupuesto (budget) de pelicula</field>
+        <field name="model">movie.budget</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <header>
+                    <button string="Aprobar" type="object" name="budget_approved" class="oe_highlight" states = "draft"/>
+
+                    <button string="Cancelar" type="object" name="budget_draft" states="draft,approved"/>
+
+                    <button string="Popup" type="action" name="%(action_open_update_wizard)d" states="approved" groups="movie.group_pelicula_administrador"/>
+                    
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+
+                <div class="alert alert-info" role="alert" style="margin-botton: 0px" attrs="{'invisible':[('classification_description', '=', False)]}">
+                    <field name="classification_description" readonly="1" force_save="1"/>
+                </div>
+
+                <sheet>
+
+                    <widget name="web_ribbon" title="Archivado" bg_color="bg-danger" attrs="{'invisible': [('active','=', True)]}"/>
+
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128', 'size': ['',128]}"/>
+
+                    <div class="oe_tittle">
+                        <div class="o_row">
+                            <h1 style="display: flex;">
+                                <field name="name" placeholder="Nombre de la pelicula" required="1" default_focus="1" class="oe_inline"/>
+
+                                <field name="score" widget="percentpie" string=" " style="padding-left: 10px;" class="oe_inline"/>
+
+                                <field name="edit_score" placeholder="Puntuacion" class="oe_edit_only oe_inline"/>
+
+                                <field name="active" invisible="1"/>
+                            </h1>
+                        </div>
+
+                        <div class="o_row" style="display: flex;">
+                            <field name="classification" placeholder="Clasificación" required="1"/>
+
+                            <span class="fa fa-circle" attrs="{'invisible': ['|', ('classification', '=', False),('release_date', '=', False)]}" style="font-size: 6px; padding: 5px 5px;"/> <!-- icon de separacion -->
+
+                            <field name="release_date" />
+                        </div>
+
+                        <div class="oe_row">
+                            <field name="gender_ids" widget="many2many_tags" style="displey: flex;"/>
+                        </div>
+                    </div>
+
+                    <group string="Datos Principles" style="margin-top: -10px;">
+                        <field name="general_view" placeholder="Vista general"/>
+
+                        <group>
+                            <field name="director_id" domain="[('category_id', 'in', [category_director_id])]" options="{'no_create': True, 'no_open': True}"/>
+
+                            <field name="category_director_id" invisible="1"/>
+
+                            <field name="link_trailer" widget="url"/>
+                        </group>
+
+                        <group>
+                            <field name="is_book" widget="boolean_toggle"/>
+
+                            <field name="book" filename="book_filename" attrs="{'invisible': [('is_book', '=', False)]}"/>
+
+                            <field name="book_filename" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <separator string="Detalles"/>
+
+                    <notebook>
+                        <page string="Presupuesto">
+                            <group>
+                                <group>
+                                    <field name= "approved_date" readonly="1"/>
+
+                                    <field name="creation_date" readonly="1"/>
+
+                                    <field name="budget_number" readonly="1"/>
+                                </group>
+
+                                <group>
+                                    <field name= "currency_id"/>
+                                    <field name="hidden_fields" widget = "boolean_toggle" groups="movie.group_pelicula_administrador" />
+                                </group>
+                            </group>
+
+                            <field name="detail_budget_ids">
+                                <tree editable="button">
+                                    <control>
+                                        <create name = "add_product_control" string="Agregar recurso cinematografico"/>
+                                    </control>
+                                    <field name="image" widget = "image" options="{'size': [80,50]}" optional = "show"/>
+
+                                    <field name = "name"/>
+
+                                    <field name = "description" optional = "show"/>
+
+                                    <field name = "sales_contact_individual_id" attrs="{'column_invisible': [('parent.hidden_fields', '=', False)]}"/>
+
+                                    <field name = "quantity"/>
+
+                                    <field name = "price"/>
+
+                                    <field name = "amount" readonly="1" force_save="1"/>
+                                    <field name = "currency_id" invisible="1" />
+                                </tree>
+                            </field>
+
+                            <group col="6" class="mt-2 mt-md-0">
+                                <group colspan="4">
+                                    <field name = "terms" nolabel="1" placeholder="Terminos y condiciones"/>
+                                </group>
+                                <group class="oe_subtotal_footer oe_right" colspn="2" >
+                                    <field name ="base" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    <field name="taxes"/>
+                                    <div class="oe_sub_footer_separator oe_line o_td_label">
+                                        <label for = "total"/>
+                                    </div>
+                                    <field name = "total" nolabel="1" class="oe_subtotal_footer_separator" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </group>
+                                <div class ="oe_clear"/>
+                            </group>
+                        </page>
+
+                        <page string="Otra informacion">
+                            <group>
+                                <group>
+                                    <field name="actor_ids" widget="many2many_tags" domain="[('category_id', 'in', [category_actor_id])]" options="{'no_create': True, 'no_open': True}"/>
+
+                                    <field name="category_actor_id" invisible="1"/>
+                                </group>
+
+                                <group>
+                                    <field name="opinion"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- decoration-bf: negrita -->
+    <!-- decoration-it: cursiva -->
+    <!-- decoration-danger: rojo -->
+    <!-- decoration-info: azul claro -->
+    <!-- decoration-muted: gris claro -->
+    <!-- decoration-success: verde -->
+    <!-- decoration-warnng: mostaza -->
+
+    <record id="view_budget_tree" model="ir.ui.view">
+		<field name="name">Vista lista de presupuestos</field>
+		<field name="model">movie.budget</field>
+		<field name="arch" type="xml">
+			<tree decoration-danger="state == 'canceled'" decoration-success="state == 'approved'">
+				<field name="name"/>
+				<field name="budget_number"/>
+				<field name="creation_date"/>
+				<field name="total" sum="amount_total"/>
+				<field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'canceled'"/>
+			</tree>
+		</field>
+	</record>
+
+    <record id="view_budget_kanban" model="ir.ui.view">
+		<field name="name">Vista kanban del modelo  presupuesto</field>
+		<field name="model">movie.budget</field>
+		<field name="arch" type="xml">
+			<kanban>
+				<field name="id"></field>
+				<field name="currency_id"/>
+				<templates>
+					<t t-name="kanban-box">
+						<div class="oe_kanban_global_click">
+							<div class="o_kanban_image">
+								<img t-att-src="kanban_image('movie.budget','image_128',record.id.raw_value)" class="o_image_64_contain"/>
+							</div>
+                            <div class="oe_kanban_details">
+								<strong class="o_kanban_record_title">
+									<field name="name"/>
+								</strong>
+                                [<field name="classification"/>]
+                                
+								<div>
+									<field name="gender_ids"/>
+								</div>
+								<div>
+									<field name="total" widget="monetary" options="{'currency_field': 'currency_id','field:digits': True}"/>
+								</div>
+							</div>
+                        </div>
+					</t>
+				</templates>
+			</kanban>
+		</field>
+	</record>
+
+</odoo>
