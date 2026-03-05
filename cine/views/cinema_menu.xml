@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="action_cinema" model="ir.actions.act_window">
+        <field name="name">Cines</field>
+        <field name="res_model">cine.cinema</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_cine"
+            name="Cine"
+            parent="movie.menu_principal"/>
+
+    <menuitem id="menu_cinema"
+            name="Cines"
+            parent="menu_cine"
+            action="action_cinema"/>
+
+    <record id="action_screen" model="ir.actions.act_window">
+        <field name="name">Salas</field>
+        <field name="res_model">cine.screen</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_screen"
+            name="Salas"
+            parent="menu_cine"
+            action="action_screen"/>
+
+</odoo>

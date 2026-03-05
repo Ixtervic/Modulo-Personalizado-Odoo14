@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_movie_budget_form_inherit_cine" model="ir.ui.view">
+        <field name="name">movie.budget.form.inherit.cine</field>
+        <field name="model">movie.budget</field>
+        <field name="inherit_id" ref="movie.view_budget_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//sheet/group" position="inside">
+                <group string="Información de Boleto">
+                    <field name="currency_id"/>
+                    <field name="ticket_cost"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
